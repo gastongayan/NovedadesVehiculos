@@ -1,0 +1,61 @@
+﻿@model RegistroNovedad
+
+@{
+    ViewData["Title"] = "Completar Registro - Retorno a Base";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<div class="alert alert-warning mb-4">
+    <strong>Atención:</strong> Una vez completado, no se podrán realizar más modificaciones en este registro.
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-info text-white">
+        Resumen del Registro
+    </div>
+    <div class="card-body">
+        <p><strong>Vehículo:</strong> @Model.Vehiculo.Patente</p>
+        <p><strong>Chofer:</strong> @Model.Chofer.NombreCompleto (@Model.Chofer.Legajo)</p>
+        <p><strong>Fecha/Hora Cargo:</strong> @Model.FechaHoraCargo.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Kilometraje Inicial:</strong> @Model.KilometrajeInicial.ToString("N0") km</p>
+        <p><strong>Combustible Inicial:</strong> @Model.CombustibleInicial</p>
+    </div>
+</div>
+
+<form asp-action="Completar" asp-route-id="@Model.Id" method="post">
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Datos Finales al Retorno
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Fecha/Hora Retorno</label>
+                <input class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="KilometrajeFinal" class="form-label"></label>
+                <input asp-for="KilometrajeFinal" class="form-control" placeholder="Debe ser ≥ @Model.KilometrajeInicial km" />
+                <span asp-validation-for="KilometrajeFinal" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CombustibleFinal" class="form-label"></label>
+                <input asp-for="CombustibleFinal" class="form-control" placeholder="Litros o porcentaje" />
+                <span asp-validation-for="CombustibleFinal" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <button type="submit" class="btn btn-success btn-lg">Confirmar Retorno y Cerrar Registro</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary btn-lg ms-3">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

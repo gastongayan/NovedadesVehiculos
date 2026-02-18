@@ -1,0 +1,171 @@
+﻿@model RegistroNovedad
+
+@{
+    ViewData["Title"] = "Nuevo Registro - Hacerse Cargo del Móvil";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post">
+
+    <div class="row">
+
+        <!-- DATOS CHOFER Y VEHICULO -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    Datos del Chofer y Vehículo
+                </div>
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label asp-for="ChoferId" class="form-label"></label>
+                        <select asp-for="ChoferId"
+                                class="form-select"
+                                asp-items="@(new SelectList(ViewBag.Choferes, "Id", "NombreCompleto"))">
+                            <option value="">-- Seleccionar --</option>
+                        </select>
+                        <span asp-validation-for="ChoferId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehiculoId" class="form-label"></label>
+                        <select asp-for="VehiculoId"
+                                class="form-select"
+                                asp-items="@(new SelectList(ViewBag.Vehiculos, "Id", "Patente"))">
+                            <option value="">-- Seleccionar --</option>
+                        </select>
+                        <span asp-validation-for="VehiculoId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha/Hora Cargo</label>
+                        <input class="form-control"
+                               value="@DateTime.Now.ToString("yyyy-MM-dd HH:mm")"
+                               disabled />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ESTADO INICIAL -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    Estado Inicial del Móvil
+                </div>
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label asp-for="KilometrajeInicial" class="form-label"></label>
+                        <input asp-for="KilometrajeInicial" class="form-control" />
+                        <span asp-validation-for="KilometrajeInicial" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CombustibleInicial" class="form-label"></label>
+                        <input asp-for="CombustibleInicial"
+                               class="form-control"
+                               placeholder="Porcentaje" />
+                        <span asp-validation-for="CombustibleInicial" class="text-danger"></span>
+                    </div>
+
+                    <!-- FLUIDOS -->
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Aceite</label>
+                        @foreach (NivelFluido nivel in Enum.GetValues(typeof(NivelFluido)))
+                        {
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       asp-for="Aceite"
+                                       value="@nivel" />
+                                <label class="form-check-label">@nivel</label>
+                            </div>
+                        }
+                        <span asp-validation-for="Aceite" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Refrigerante</label>
+                        @foreach (NivelFluido nivel in Enum.GetValues(typeof(NivelFluido)))
+                        {
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       asp-for="Refrigerante"
+                                       value="@nivel" />
+                                <label class="form-check-label">@nivel</label>
+                            </div>
+                        }
+                        <span asp-validation-for="Refrigerante" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Líquido Hidráulico</label>
+                        @foreach (NivelFluido nivel in Enum.GetValues(typeof(NivelFluido)))
+                        {
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       asp-for="LiquidoHidraulico"
+                                       value="@nivel" />
+                                <label class="form-check-label">@nivel</label>
+                            </div>
+                        }
+                        <span asp-validation-for="LiquidoHidraulico" class="text-danger"></span>
+                    </div>
+
+                    <!-- CHECKLIST -->
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Elementos del Vehículo</label>
+
+                        @{
+                            var elementos = new List<string>
+                                                {
+                                                "Matafuego",
+                                                "Baliza",
+                                                "Botiquín",
+                                                "Criquet",
+                                                "Llave de ruedas",
+                                                "Rueda de auxilio"
+                                                };
+                        }
+
+                        @foreach (var item in elementos)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="ElementosVehiculo"
+                                       value="@item"
+                                       @(Model.ElementosVehiculo != null && Model.ElementosVehiculo.Contains(item) ? "checked" : "") />
+                                <label class="form-check-label">@item</label>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <button type="submit" class="btn btn-success btn-lg">
+            Iniciar Registro
+        </button>
+        <a asp-action="Index" class="btn btn-secondary btn-lg ms-3">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

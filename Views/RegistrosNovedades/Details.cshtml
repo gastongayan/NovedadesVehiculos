@@ -1,0 +1,39 @@
+﻿@model RegistroNovedad
+
+<h2>Detalle del Registro</h2>
+
+<dl class="row">
+
+    <dt class="col-sm-4">Chofer</dt>
+    <dd class="col-sm-8">@Model.Chofer?.NombreCompleto</dd>
+
+    <dt class="col-sm-4">Vehículo</dt>
+    <dd class="col-sm-8">@Model.Vehiculo?.Patente</dd>
+
+    <dt class="col-sm-4">Kilometraje Inicial</dt>
+    <dd class="col-sm-8">@Model.KilometrajeInicial</dd>
+
+    <dt class="col-sm-4">Kilometraje Final</dt>
+    <dd class="col-sm-8">@Model.KilometrajeFinal</dd>
+
+    <dt class="col-sm-4">Combustible Inicial</dt>
+    <dd class="col-sm-8">@Model.CombustibleInicial %</dd>
+
+    <dt class="col-sm-4">Combustible Final</dt>
+    <dd class="col-sm-8">@Model.CombustibleFinal %</dd>
+
+    <dt class="col-sm-4">Niveles de Fluidos</dt>
+    <dd class="col-sm-8">
+        Aceite: @Model.Aceite <br />
+        Refrigerante: @Model.Refrigerante <br />
+        Líquido Hidráulico: @Model.LiquidoHidraulico
+    </dd>
+
+    <dt class="col-sm-4">Elementos del móvil</dt>
+    <dd class="col-sm-8">
+        @(Model.ElementosVehiculo != null && Model.ElementosVehiculo.Any()
+                ? string.Join(", ", Model.ElementosVehiculo)
+                : "-")
+    </dd>
+
+</dl>
